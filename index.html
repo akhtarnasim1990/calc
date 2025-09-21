@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Bineshian I-System Calculator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --border: #e5e7eb;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .card {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    .index-section {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: linear-gradient(to right, #f0f9ff, #ffffff);
+      border-left: 4px solid var(--primary);
+      border-radius: 0.5rem;
+    }
+
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .index-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .index-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 0.375rem;
+    }
+
+    .result-display {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 0.75rem;
+      color: white;
+    }
+
+    .result-value {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .result-formula {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 0.75rem;
+      font-family: monospace;
+    }
+
+    .form-select {
+      font-size: 0.875rem;
+    }
+
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .table td {
+      padding: 0.5rem;
+      border-color: var(--border);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid py-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xxl-10">
+        <h1 class="display-5 fw-bold mb-2">Bineshian I-System Calculator</h1>
+        <p class="text-muted mb-4">Complete geotechnical assessment using the I-System methodology</p>
+
+        <div class="row g-4">
+          <!-- Left Column: Input Parameters -->
+          <div class="col-12 col-xl-8">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5 pb-3 border-bottom">Input Parameters</h2>
+
+                <!-- Ai Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">Ai - Activity Index</span>
+                    <span class="index-value" id="ai-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="adn" class="form-label">Discontinuity Number/s</label>
+                      <select id="adn" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="10.00">0 - 9 → 10.00</option>
+                        <option value="7.50">10 - 14 → 7.50</option>
+                        <option value="5.00">15 - 19 → 5.00</option>
+                        <option value="2.50">20 - 24 → 2.50</option>
+                        <option value="0.00">≥ 25 → 0.00</option>
+                        <option value="0.00">n/a or Granular → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="ads" class="form-label">Discontinuity Set/s</label>
+                      <select id="ads" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="10.00">0 → 10.00</option>
+                        <option value="9.00">1 → 9.00</option>
+                        <option value="7.00">2 → 7.00</option>
+                        <option value="4.00">3 → 4.00</option>
+                        <option value="0.00">≥ 4 → 0.00</option>
+                        <option value="0.00">n/a or Granular → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="adi" class="form-label">Discontinuity Inclination</label>
+                      <select id="adi" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="0.00">n/a or Granular → 0.00</option>
+                        <option value="-1.00">0 - 10° → -1.00</option>
+                        <option value="-1.50">11 - 30° → -1.50</option>
+                        <option value="-2.00">31 - 60° → -2.00</option>
+                        <option value="-2.50">61 - 90° → -2.50</option>
+                      </select>
+                      <div class="note">Only applies if adn ≥ 2.50 & ads ≥ 4.00</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="ada" class="form-label">Discontinuity Aperture</label>
+                      <select id="ada" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">n/a or Granular → 1.00</option>
+                        <option value="1.00">Tight → 1.00</option>
+                        <option value="0.95">Semi-Tight → 0.95</option>
+                        <option value="0.90">Open → 0.90</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="add" class="form-label">Discontinuity Disintegration</label>
+                      <select id="add" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">n/a or Granular → 1.00</option>
+                        <option value="1.00">Unweathered/Unaltered → 1.00</option>
+                        <option value="0.95">Semi-Integrated → 0.95</option>
+                        <option value="0.90">Weathered/Altered → 0.90</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="adf" class="form-label">Discontinuity Friction</label>
+                      <select id="adf" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">n/a or Granular → 1.00</option>
+                        <option value="1.00">High Friction - Rough/Uneven → 1.00</option>
+                        <option value="0.95">Moderate Friction - Nonsmooth → 0.95</option>
+                        <option value="0.90">Low Friction - Smooth/Even → 0.90</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="adp" class="form-label">Discontinuity Persistency</label>
+                      <select id="adp" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">n/a or Granular → 1.00</option>
+                        <option value="1.00">
+                          < 0.90 × D → 1.00</option>
+                        <option value="0.90">≥ 0.90 × D → 0.90</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Ci Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">Ci - Configuration Index</span>
+                    <span class="index-value" id="ci-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="cpc" class="form-label">Problematical Configuration</label>
+                      <select id="cpc" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">Homogeneous/Isotropic/Jointless/Granular → 1.00</option>
+                        <option value="0.95">Fractured - Slightly → 0.95</option>
+                        <option value="0.90">Faulted - Brittle Single → 0.90</option>
+                        <option value="0.85">Folded - Anticline/Syncline → 0.85</option>
+                        <option value="0.80">Folded - Dome/Basin → 0.80</option>
+                        <option value="0.75">Fractured - Moderately → 0.75</option>
+                        <option value="0.70">Faulted - Graben/Horst → 0.70</option>
+                        <option value="0.65">Folded - Complex/Plunging → 0.65</option>
+                        <option value="0.60">Fractured - Highly → 0.60</option>
+                        <option value="0.55">Faulted - Brittle/Ductile Multiple → 0.55</option>
+                        <option value="0.50">Differed - Unconformities → 0.50</option>
+                        <option value="0.45">BP - High Stress Zone → 0.45</option>
+                        <option value="0.40">Tectonised - Complex → 0.40</option>
+                        <option value="0.35">Sheared - High Shear Stresses → 0.35</option>
+                        <option value="0.30">TD - Flaky/Micaceous/Cleated → 0.30</option>
+                        <option value="0.25">VP - Large Shear Movement/Liquefaction → 0.25</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="csc" class="form-label">Structural Configuration</label>
+                      <select id="csc" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="20.00">Continuum Massive Rock → 20.00</option>
+                        <option value="17.00">Layered (> 100 cm) → 17.00</option>
+                        <option value="15.00">Layered (100 - 10 cm) → 15.00</option>
+                        <option value="13.00">Clastic Breccia/Conglomerate → 13.00</option>
+                        <option value="11.00">Layered (< 10 cm) → 11.00</option>
+                        <option value="9.00">Foliated/Laminar/Platy → 9.00</option>
+                        <option value="7.00">Coarse Grained Skeleton → 7.00</option>
+                        <option value="4.00">Cohesive Matrix Skeleton → 4.00</option>
+                        <option value="2.00">Single Grained - Dense → 2.00</option>
+                        <option value="0.00">Single Grained - Loose → 0.00</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hi Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">Hi - Hydrogeological Index</span>
+                    <span class="index-value" id="hi-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="hgc" class="form-label">Ground Conductivity / Wetness</label>
+                      <select id="hgc" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="20.00">(≤ 0.99) or [Dry] → 20.00</option>
+                        <option value="19.00">(1 - 1.99) or [Humid] → 19.00</option>
+                        <option value="18.00">(2 - 2.99) or [Damp] → 18.00</option>
+                        <option value="16.00">(3 - 4.99) or [Moist] → 16.00</option>
+                        <option value="15.00">(5 - 6.99) or [Leak] → 15.00</option>
+                        <option value="13.00">(7 - 9.99) or [Wet] → 13.00</option>
+                        <option value="11.00">(10 - 14) or [Drip] → 11.00</option>
+                        <option value="9.00">(15 - 24) or [Shower] → 9.00</option>
+                        <option value="6.00">(25 - 49) or [Flow] → 6.00</option>
+                        <option value="3.00">(50 - 99) or [Gush] → 3.00</option>
+                        <option value="0.00">(≥ 100) or [Burst] → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="hgs" class="form-label">Ground Softness (Mohs)</label>
+                      <select id="hgs" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">≥ 7 → 1.00</option>
+                        <option value="0.60">6 → 0.60</option>
+                        <option value="0.50">5 → 0.50</option>
+                        <option value="0.40">4 → 0.40</option>
+                        <option value="0.30">3 → 0.30</option>
+                        <option value="0.20">2 → 0.20</option>
+                        <option value="0.10">1 → 0.10</option>
+                        <option value="0.05">Moulded by Light Finger → 0.05</option>
+                        <option value="0.00">Exuded between Fingers → 0.00</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pi Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">Pi - Physical Index</span>
+                    <span class="index-value" id="pi-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="pps" class="form-label">Particles' Size</label>
+                      <select id="pps" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="3.00">n/a (Rock) → 3.00</option>
+                        <option value="3.00">Boulder → 3.00</option>
+                        <option value="2.50">Cobble → 2.50</option>
+                        <option value="2.00">Pebble → 2.00</option>
+                        <option value="1.50">Gravel → 1.50</option>
+                        <option value="1.00">Sand → 1.00</option>
+                        <option value="0.50">Silt → 0.50</option>
+                        <option value="0.00">Clay → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="ppm" class="form-label">Particles' Morphology</label>
+                      <select id="ppm" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="2.00">n/a (Rock) → 2.00</option>
+                        <option value="2.00">Angular → 2.00</option>
+                        <option value="1.50">Sub-angular → 1.50</option>
+                        <option value="0.75">Flat → 0.75</option>
+                        <option value="0.00">Rounded → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="pbw" class="form-label">Body Wave Velocity (Vp/Vs)</label>
+                      <select id="pbw" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">(≥ 6000) or [≥ 3300] → 1.00</option>
+                        <option value="0.90">(5999-5000) or [3299-2900] → 0.90</option>
+                        <option value="0.80">(4999-4500) or [2899-2600] → 0.80</option>
+                        <option value="0.70">(4499-4000) or [2599-2200] → 0.70</option>
+                        <option value="0.65">(3999-3500) or [2199-2000] → 0.65</option>
+                        <option value="0.60">(3499-3000) or [1999-1500] → 0.60</option>
+                        <option value="0.55">(2999-2500) or [1499-1000] → 0.55</option>
+                        <option value="0.50">(2499-2000) or [999-750] → 0.50</option>
+                        <option value="0.45">(1999-1000) or [749-300] → 0.45</option>
+                        <option value="0.40">(≤ 999) or [≤ 299] → 0.40</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="pcc" class="form-label">Cohesiveness Consistency</label>
+                      <select id="pcc" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="8.00">Indurated → 8.00</option>
+                        <option value="6.50">Large Size Particles → 6.50</option>
+                        <option value="5.00">Picked Difficult → 5.00</option>
+                        <option value="3.50">Picked Easily → 3.50</option>
+                        <option value="2.00">Shovelled Difficult → 2.00</option>
+                        <option value="0.50">Shovelled Easily → 0.50</option>
+                        <option value="0.00">Foot Imprint Easily → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="pdc" class="form-label">Denseness Consistency</label>
+                      <select id="pdc" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="6.00">Never Indented by Thumbnail → 6.00</option>
+                        <option value="5.00">Indented Hardly by Thumbnail → 5.00</option>
+                        <option value="4.00">Indented by Thumbnail → 4.00</option>
+                        <option value="3.00">Indented by Thumb → 3.00</option>
+                        <option value="2.00">Moulded by Strong Finger → 2.00</option>
+                        <option value="1.00">Moulded by Light Finger → 1.00</option>
+                        <option value="0.00">Exuded between Fingers → 0.00</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Si Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">Si - Strength Index</span>
+                    <span class="index-value" id="si-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="scs" class="form-label">Compressive Strength (UCS)</label>
+                      <select id="scs" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="20.00">≥ 200 MPa → 20.00</option>
+                        <option value="19.00">199 - 150 MPa → 19.00</option>
+                        <option value="18.00">149 - 100 MPa → 18.00</option>
+                        <option value="16.00">99 - 75 MPa → 16.00</option>
+                        <option value="14.00">74 - 50 MPa → 14.00</option>
+                        <option value="12.00">49 - 30 MPa → 12.00</option>
+                        <option value="10.00">29 - 20 MPa → 10.00</option>
+                        <option value="9.00">19 - 10 MPa → 9.00</option>
+                        <option value="8.00">9 - 5 MPa → 8.00</option>
+                        <option value="7.00">4.90 - 2 MPa → 7.00</option>
+                        <option value="6.00">1.90 - 1 MPa → 6.00</option>
+                        <option value="5.00">999 - 400 KPa → 5.00</option>
+                        <option value="4.00">399 - 200 KPa → 4.00</option>
+                        <option value="3.00">199 - 100 KPa → 3.00</option>
+                        <option value="2.00">99 - 50 KPa → 2.00</option>
+                        <option value="1.00">49 - 30 KPa → 1.00</option>
+                        <option value="0.00">≤ 29 KPa → 0.00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="sse-type" class="form-label">Scale Effect Type</label>
+                      <select id="sse-type" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="unds">Underground (UndS)</option>
+                        <option value="surs">Surface (SurS)</option>
+                      </select>
+                    </div>
+                    <div class="col-12" id="unds-params" style="display:none">
+                      <label for="sse-unds" class="form-label">B/H Ratio (UndS)</label>
+                      <select id="sse-unds" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="0.80,1.00">≥ 2.50 → (σv≥σh: 0.80 | σv<σh: 1.00)</option>
+                        <option value="0.85,0.95">1.90-1.30 → (σv≥σh: 0.85 | σv<σh: 0.95)</option>
+                        <option value="0.90,0.90">1.20-0.80 → (σv≥σh: 0.90 | σv<σh: 0.90)</option>
+                        <option value="0.95,0.85">0.70-0.50 → (σv≥σh: 0.95 | σv<σh: 0.85)</option>
+                        <option value="1.00,0.80">≤ 0.40 → (σv≥σh: 1.00 | σv<σh: 0.80)</option>
+                      </select>
+                      <label for="stress-condition" class="form-label mt-2">Stress Condition</label>
+                      <select id="stress-condition" class="form-select">
+                        <option value="0">σv ≥ σh</option>
+                        <option value="1">σv < σh</option>
+                      </select>
+                    </div>
+                    <div class="col-12" id="surs-params" style="display:none">
+                      <label for="sse-surs" class="form-label">B/H Ratio (SurS)</label>
+                      <select id="sse-surs" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">≥ 2.50 → 1.00</option>
+                        <option value="0.95">1.90 - 1.30 → 0.95</option>
+                        <option value="0.90">1.20 - 0.80 → 0.90</option>
+                        <option value="0.85">0.70 - 0.50 → 0.85</option>
+                        <option value="0.80">≤ 0.40 → 0.80</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- DFi Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">DFi - Dynamic Factor</span>
+                    <span class="index-value" id="dfi-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="dfi" class="form-label">PGASD / ERZ / MSK</label>
+                      <select id="dfi" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">(< 0.05g) or [EL] or {I-II} → 1.00</option>
+                        <option value="0.99">(0.06-0.10g) or [VL] or {III} → 0.99</option>
+                        <option value="0.97">(0.11-0.15g) or [L] or {IV} → 0.97</option>
+                        <option value="0.94">(0.16-0.25g) or [M] or {V-VI} → 0.94</option>
+                        <option value="0.90">(0.26-0.35g) or [H] or {VII-VIII} → 0.90</option>
+                        <option value="0.85">(0.36-0.50g) or [VH] or {IX-X} → 0.85</option>
+                        <option value="0.75">(> 0.50g) or [EH] or {XI-XII} → 0.75</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ETi Section -->
+                <div class="index-section">
+                  <div class="index-header">
+                    <span class="index-title">ETi - Excavation Tolerance</span>
+                    <span class="index-value" id="eti-value">—</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="eti" class="form-label">ET / PPV (mm/sec)</label>
+                      <select id="eti" class="form-select">
+                        <option value="">Select...</option>
+                        <option value="1.00">ManDigg → 1.00</option>
+                        <option value="0.99">ME/NonExBreak (< 2) → 0.99</option>
+                        <option value="0.98">ResiBlast (2-9) → 0.98</option>
+                        <option value="0.97">CommBlast (10-24) → 0.97</option>
+                        <option value="0.96">IndBlast (25-59) → 0.96</option>
+                        <option value="0.95">InfraBlast (60-119) → 0.95</option>
+                        <option value="0.90">CtldBlast (120-449) → 0.90</option>
+                        <option value="0.80">MineBlast (450-499) → 0.80</option>
+                        <option value="0.65">ProdBlast (500-599) → 0.65</option>
+                        <option value="0.50">UnCtldBlast (≥ 600) → 0.50</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-check mt-3">
+                  <input class="form-check-input" type="checkbox" id="clamp" checked>
+                  <label class="form-check-label" for="clamp">
+                    Clamp final result to [0, 100]
+                  </label>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                  <button class="btn btn-outline-secondary" onclick="resetForm()">Reset All</button>
+                  <button class="btn btn-primary" onclick="computeAll()">Compute I-System</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Results -->
+          <div class="col-12 col-xl-4">
+            <div class="card mb-4">
+              <div class="card-body">
+                <h2 class="card-title h5 pb-3 border-bottom">Calculation Results</h2>
+
+                <div class="result-display">
+                  <div class="result-label">I-System Value</div>
+                  <div class="result-value" id="i-result">—</div>
+                  <div class="result-formula">
+                    (I) = (Ai + Ci + Hi + Pi + Si) × DFi × ETi
+                  </div>
+                </div>
+
+                <div id="error-message" class="error" style="display:none"></div>
+
+                <div class="mt-4">
+                  <h3 class="h6 mb-3">Index Components</h3>
+                  <table class="table table-sm">
+                    <tbody>
+                      <tr>
+                        <td>Ai (Activity)</td>
+                        <td class="text-end fw-semibold" id="ai-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>Ci (Configuration)</td>
+                        <td class="text-end fw-semibold" id="ci-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>Hi (Hydrogeological)</td>
+                        <td class="text-end fw-semibold" id="hi-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>Pi (Physical)</td>
+                        <td class="text-end fw-semibold" id="pi-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>Si (Strength)</td>
+                        <td class="text-end fw-semibold" id="si-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>DFi (Dynamic)</td>
+                        <td class="text-end fw-semibold" id="dfi-calc">—</td>
+                      </tr>
+                      <tr>
+                        <td>ETi (Excavation)</td>
+                        <td class="text-end fw-semibold" id="eti-calc">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                  <button class="btn btn-primary w-100" onclick="openGCDModal()">GCD Calculator</button>
+                  <button class="btn btn-primary w-100" onclick="openPLModal()">PL Advisor</button>
+                  <button class="btn btn-primary w-100" onclick="openPVVPedictor()">PPV Predictor</button>
+                  <button class="btn btn-primary w-100" onclick="openSysBEstimator()">SysB Estimator</button>
+                  <button class="btn btn-primary w-100" onclick="openSSHIdentifier()">SSH Identifier</button>
+                  <div class="dropdown" style="width: 100%;">
+                    <button class="btn btn-primary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                      ViD Assessor
+                    </button>
+                    <ul class="dropdown-menu w-100">
+                      <li><a class="dropdown-item" href="#" onclick="openModal('vidModal'); return false;">Based on
+                          Di</a></li>
+                      <li><a class="dropdown-item" href="#" onclick="openModal('gcModal'); return false;">Based on
+                          GCef</a></li>
+                      <li><a class="dropdown-item" href="#" onclick="openModal('hcfModal'); return false;">Based on
+                          HCF</a></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <script>
+                  function openModal() {
+                    let modalId = document.getElementById("select-modal").value;
+                    new bootstrap.Modal(document.getElementById(modalId)).show();
+                  }
+                </script>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <h2 class="card-title h5 pb-3 border-bottom">About I-System</h2>
+                <p class="small lh-base text-muted">
+                  The Bineshian I-System is a comprehensive geotechnical classification system that evaluates ground
+                  conditions
+                  through multiple indices including discontinuity patterns, structural configuration, hydrogeological
+                  conditions,
+                  physical properties, strength characteristics, and dynamic factors.
+                </p>
+                <p class="small mt-3 text-muted">
+                  Copyright © Bineshian I-System 2019. All rights reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="gcdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">GCD = Vw / [ Ti (Pm + Li) ] <i>Bineshian (2017)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <!-- Input Section -->
+            <div class="col-md-6 border-end">
+              <h6 class="text-center mb-3">INPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">Vw (Injected Quantity of Water - lit)</label>
+                <input type="number" id="vw" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Ti (Injection Period - min)</label>
+                <input type="number" id="ti" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Pm (Max Water Pressure During Injection - MPa)</label>
+                <input type="number" id="pm" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Li (Length of Water Injected Portion - m)</label>
+                <input type="number" id="li" class="form-control">
+              </div>
+
+              <button class="btn btn-primary w-100" id="calculateBtn1">Calculate</button>
+            </div>
+
+            <!-- Output Section -->
+            <div class="col-md-6">
+              <h6 class="text-center mb-3">OUTPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">GCD Value</label>
+                <input type="text" id="gcdValue" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">GCD Range</label>
+                <input type="text" id="gcdRange" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">GCD Class</label>
+                <input type="text" id="gcdClass" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Ground Hydraulic Conductivity</label>
+                <input type="text" id="hydraulic" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Ground Solidification Quality</label>
+                <input type="text" id="solidification" class="form-control" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="plModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">PL = 0.5D × (I) / 100 <i>Bineshian (2021)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <!-- Input Section -->
+            <div class="col-md-6 border-end">
+              <h6 class="text-center mb-3">INPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">D (mm) - Diameter/width/height</label>
+                <input type="number" id="dValue" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">I (I-System’s value)</label>
+                <input type="number" id="iValue" class="form-control">
+              </div>
+
+              <button class="btn btn-primary w-100" id="calculateBtn2">Calculate</button>
+            </div>
+
+            <!-- Output Section -->
+            <div class="col-md-6">
+              <h6 class="text-center mb-3">OUTPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">PL (mm)</label>
+                <input type="text" id="plValue" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">DL (mm)</label>
+                <input type="text" id="dlValue" class="form-control" readonly>
+              </div>
+
+              <small class="text-muted">
+                PL Advisor's value should be re-evaluated by excavation or blast engineer prior to application.
+                DL is applicable in case DnB is used in advancing at face.
+                PL and DL to be rounded down to the most suitable value as per site condition.
+              </small>
+            </div>
+          </div>
+
+          <!-- Graph Section -->
+          <div class="mt-4">
+            <canvas id="plChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="ppvModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">PPV = C₁ (Dist / CPD<sub>max</sub><sup>0.5</sup>) ^ C₂ <i>USBM (Duvall and Fogelson,
+              1962)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+
+          <!-- INPUT / OUTPUT ROW -->
+          <div class="row">
+            <!-- Left column: INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+
+              <!-- Dropdown for Rock Strength / Confinement -->
+              <div class="mb-3">
+                <label class="form-label">(Rock Strength) - [Confinement Condition]</label>
+                <select id="rockConf" class="form-select">
+                  <option value="hard">Hard - [Free Face]</option>
+                  <option value="avg" selected>Average - [Free Face]</option>
+                  <option value="hardavg">Hard Average - [Heavily Confined]</option>
+                </select>
+              </div>
+
+              <!-- Empirical Site Constants -->
+              <div class="mb-3">
+                <label class="form-label">Empirical Site Constants (Dyno Nobel, 2010)</label>
+                <div class="row">
+                  <div class="col">
+                    <label>C1</label>
+                    <input type="number" id="empC1" class="form-control" value="1140" readonly>
+                  </div>
+                  <div class="col">
+                    <label>C2</label>
+                    <input type="number" id="empC2" class="form-control" value="-1.6" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Regression Site Constants -->
+              <div class="mb-3">
+                <label class="form-label">Regression Site Constants</label>
+                <div class="row">
+                  <div class="col">
+                    <label>C1</label>
+                    <input type="number" id="regC1" class="form-control" value="22">
+                  </div>
+                  <div class="col">
+                    <label>C2</label>
+                    <input type="number" id="regC2" class="form-control" value="12">
+                  </div>
+                </div>
+              </div>
+
+              <!-- CPD and Dist -->
+              <div class="mb-3">
+                <label class="form-label">CPDmax (kg) - Max charge per delay</label>
+                <input type="number" id="cpd" class="form-control" value="32">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Dist (m) - Distance to structure/transducer</label>
+                <input type="number" id="dist" class="form-control" value="2">
+              </div>
+
+              <button class="btn btn-primary w-100" id="calcBtn1">Calculate</button>
+            </div>
+
+            <!-- Right column: OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">PPV (mm/sec) using empirical constants</label>
+                <input type="text" id="ppvEmp" class="form-control" readonly>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">PPV (mm/sec) using regression constants</label>
+                <input type="text" id="ppvReg" class="form-control" readonly>
+              </div>
+
+              <small class="text-muted">
+                Site constants are determined by regression analysis (Dist, PPV) or empirical values.
+                Regression-based constants are preferred for accuracy.
+              </small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="sysbModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">L = D × (100 - I) / 100 <i>Bineshian (2021)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+
+          <div class="row">
+            <!-- INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+              <div class="mb-3">
+                <label class="form-label">D (Diameter/width/height in mm, range: 4000–16000)</label>
+                <input type="number" id="Dval1" class="form-control" placeholder="Enter D">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">I-System’s Value (0–100)</label>
+                <input type="number" id="Ival" class="form-control" placeholder="Enter I">
+              </div>
+              <button class="btn btn-primary w-100" id="calcBtn2">Calculate</button>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+              <div class="mb-3">
+                <label class="form-label">Length of Bolts in Systematic Bolting (L mm)</label>
+                <input type="text" id="Lout" class="form-control" readonly>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Spacing of Bolts in Systematic Bolting (S mm)</label>
+                <input type="text" id="Sout" class="form-control" readonly>
+              </div>
+              <small class="text-muted">
+                L represents length (mm) to be reviewed by designer.
+                S represents tentative spacing (mm), also to be reviewed.
+              </small>
+            </div>
+          </div>
+
+          <!-- Graph -->
+          <div class="mt-4">
+            <canvas id="sysbChart" height="200"></canvas>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="sshModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">SSH Identifier <i>Bineshian (2020)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <!-- INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+              <div class="mb-3">
+                <label class="form-label">C (Convergency in mm)</label>
+                <input type="number" id="Cval" class="form-control" placeholder="Enter C">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">D (Tunnel diameter/width/height in mm)</label>
+                <input type="number" id="Dval2" class="form-control" placeholder="Enter D">
+              </div>
+              <button class="btn btn-primary w-100" id="calcBtn3">Calculate</button>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+              <div class="mb-2"><strong>Convergency Criterion:</strong> <span id="criterion">-</span>
+              </div>
+              <div class="mb-2"><strong>SSH-Class:</strong> <span id="sshClass">-</span></div>
+              <div class="mb-2"><strong>SRH Stage:</strong> <span id="srhStage">-</span></div>
+              <div class="mb-2"><strong>Number of BRTs @ each 3DMS:</strong> <span id="brts">-</span>
+              </div>
+              <div class="mb-2"><strong>Reading Frequency:</strong> <span id="frequency">-</span></div>
+              <div class="mb-2"><strong>Minimum Monitoring Period (months):</strong> <span id="monitoring">-</span>
+              </div>
+              <div class="mb-2"><strong>3DMS Spacing (m):</strong> <span id="spacing">-</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="vidModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">Di = (1 - ETi) × 100 <i>Bineshian (2021)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+
+          <div class="row">
+            <!-- INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+              <div class="mb-3">
+                <label class="form-label">(ET) or [PPV mm/sec]</label>
+                <select id="etSelect" class="form-select">
+                  <option value="" disabled selected>Select Technique</option>
+                  <option value="0.05">(ManDigg)</option>
+                  <option value="0.10">(ME/NonExBreak) or [< 2]</option>
+                  <option value="0.20">(ResiBlast) or [2 - 9]</option>
+                  <option value="0.30">(CommBlast) or [10 - 24]</option>
+                  <option value="0.40">(IndBlast) or [25 - 59]</option>
+                  <option value="0.50">(InfraBlast) or [60 - 119]</option>
+                  <option value="0.60">(CtlldBlast) or [120 - 449]</option>
+                  <option value="0.70">(MineBlast) or [450 - 499]</option>
+                  <option value="0.80">(ProdBlast) or [500 - 599]</option>
+                  <option value="0.90">(UnCtldBlast) or [≥ 600]</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+              <div class="mb-2"><strong>Di (Damage Indicator %):</strong> <span id="diValue">-</span></div>
+              <div class="mb-2"><strong>Di Range:</strong> <span id="diRange">-</span></div>
+              <div class="mb-2"><strong>Di Class:</strong> <span id="diClass">-</span></div>
+              <div class="mb-2"><strong>ViD (Vibration-induced Damage):</strong> <span id="vidDesc1">-</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="gcModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">GCef = GCD<sub>e</sub> / GCD<sub>p</sub> <i>Bineshian (2021)</i></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row">
+            <!-- INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">GCD<sub>e</sub> (Existing GCD; post-blast)</label>
+                <input type="number" id="gcde" class="form-control" placeholder="Enter GCDₑ">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">GCD<sub>p</sub> (Pre-existing GCD; pre-blast)</label>
+                <input type="number" id="gcdp" class="form-control" placeholder="Enter GCDₚ">
+              </div>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+              <div class="mb-2"><strong>GCef (Factor):</strong> <span id="gcefValue">-</span></div>
+              <div class="mb-2"><strong>GCef Range:</strong> <span id="gcefRange">-</span></div>
+              <div class="mb-2"><strong>ViD (Vibration-induced Damage):</strong> <span id="vidDesc2">-</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="hcfModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            HCF = ΣL<sub>hc</sub> / ΣL<sub>ch</sub> × 100 <i>McKown (1986)</i>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row">
+            <!-- INPUT -->
+            <div class="col-md-6 border-end">
+              <h6 class="mb-3">INPUT</h6>
+
+              <div class="mb-3">
+                <label class="form-label">ΣL<sub>hc</sub> (Sum of length of half-casts, m)</label>
+                <input type="number" id="lhc" class="form-control" placeholder="Enter ΣLhc">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">ΣL<sub>ch</sub> (Sum of length of contour holes, m)</label>
+                <input type="number" id="lch" class="form-control" placeholder="Enter ΣLch">
+              </div>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="col-md-6">
+              <h6 class="mb-3">OUTPUT</h6>
+              <div class="mb-2"><strong>HCF (%):</strong> <span id="hcfValue">-</span></div>
+              <div class="mb-2"><strong>HCF Range:</strong> <span id="hcfRange">-</span></div>
+              <div class="mb-2"><strong>ViD (Vibration-induced Damage):</strong> <span id="vidDesc3">-</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Bootstrap JS and jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script> -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Show/hide scale effect parameters based on type selection
+    document.getElementById('sse-type').addEventListener('change', function () {
+      const undsParams = document.getElementById('unds-params');
+      const sursParams = document.getElementById('surs-params');
+
+      if (this.value === 'unds') {
+        undsParams.style.display = 'block';
+        sursParams.style.display = 'none';
+      } else if (this.value === 'surs') {
+        undsParams.style.display = 'none';
+        sursParams.style.display = 'block';
+      } else {
+        undsParams.style.display = 'none';
+        sursParams.style.display = 'none';
+      }
+      computeAll();
+    });
+
+    // Add event listeners to all select elements for auto-calculation
+    document.querySelectorAll('select').forEach(select => {
+      select.addEventListener('change', computeAll);
+    });
+
+    document.getElementById('clamp').addEventListener('change', computeAll);
+
+    function computeAll() {
+      try {
+        // Clear any previous error
+        document.getElementById('error-message').style.display = 'none';
+
+        // Calculate Ai (Activity Index)
+        const adn = parseFloat(document.getElementById('adn').value) || 0;
+        const ads = parseFloat(document.getElementById('ads').value) || 0;
+        const adi = parseFloat(document.getElementById('adi').value) || 0;
+        const ada = parseFloat(document.getElementById('ada').value) || 1;
+        const add = parseFloat(document.getElementById('add').value) || 1;
+        const adf = parseFloat(document.getElementById('adf').value) || 1;
+        const adp = parseFloat(document.getElementById('adp').value) || 1;
+
+        // Apply conditional logic for adi
+        let adiValue = adi;
+        if (adn < 2.50 || ads < 4.00) {
+          adiValue = 0;
+        }
+
+        const ai = (adn + ads + adiValue) * ada * add * adf * adp;
+
+        // Calculate Ci (Configuration Index)
+        const cpc = parseFloat(document.getElementById('cpc').value) || 1;
+        const csc = parseFloat(document.getElementById('csc').value) || 0;
+        const ci = cpc * csc;
+
+        // Calculate Hi (Hydrogeological Index)
+        const hgc = parseFloat(document.getElementById('hgc').value) || 0;
+        const hgs = parseFloat(document.getElementById('hgs').value) || 1;
+        const hi = hgc * hgs;
+
+        // Calculate Pi (Physical Index)
+        const pps = parseFloat(document.getElementById('pps').value) || 0;
+        const ppm = parseFloat(document.getElementById('ppm').value) || 0;
+        const pbw = parseFloat(document.getElementById('pbw').value) || 1;
+        const pcc = parseFloat(document.getElementById('pcc').value) || 0;
+        const pdc = parseFloat(document.getElementById('pdc').value) || 0;
+        const pi = (pps + ppm) * pbw + pcc + pdc;
+
+        // Calculate Si (Strength Index)
+        const scs = parseFloat(document.getElementById('scs').value) || 0;
+        const sseType = document.getElementById('sse-type').value;
+        let sse = 1;
+
+        if (sseType === 'unds') {
+          const sseUnds = document.getElementById('sse-unds').value;
+          const stressCondition = parseInt(document.getElementById('stress-condition').value) || 0;
+          if (sseUnds) {
+            const values = sseUnds.split(',');
+            sse = parseFloat(values[stressCondition]) || 1;
+          }
+        } else if (sseType === 'surs') {
+          sse = parseFloat(document.getElementById('sse-surs').value) || 1;
+        }
+
+        const si = scs * sse;
+
+        // Get DFi and ETi
+        const dfi = parseFloat(document.getElementById('dfi').value) || 1;
+        const eti = parseFloat(document.getElementById('eti').value) || 1;
+
+        // Calculate final I-System value
+        let iSystem = (ai + ci + hi + pi + si) * dfi * eti;
+
+        // Apply clamping if enabled
+        const clamp = document.getElementById('clamp').checked;
+        if (clamp) {
+          iSystem = Math.max(0, Math.min(100, iSystem));
+        }
+
+        // Update displays
+        document.getElementById('ai-value').textContent = ai.toFixed(2);
+        document.getElementById('ci-value').textContent = ci.toFixed(2);
+        document.getElementById('hi-value').textContent = hi.toFixed(2);
+        document.getElementById('pi-value').textContent = pi.toFixed(2);
+        document.getElementById('si-value').textContent = si.toFixed(2);
+        document.getElementById('dfi-value').textContent = dfi.toFixed(2);
+        document.getElementById('eti-value').textContent = eti.toFixed(2);
+
+        document.getElementById('ai-calc').textContent = ai.toFixed(2);
+        document.getElementById('ci-calc').textContent = ci.toFixed(2);
+        document.getElementById('hi-calc').textContent = hi.toFixed(2);
+        document.getElementById('pi-calc').textContent = pi.toFixed(2);
+        document.getElementById('si-calc').textContent = si.toFixed(2);
+        document.getElementById('dfi-calc').textContent = dfi.toFixed(2);
+        document.getElementById('eti-calc').textContent = eti.toFixed(2);
+
+        document.getElementById('i-result').textContent = iSystem.toFixed(2);
+
+      } catch (error) {
+        document.getElementById('error-message').textContent = 'Error in calculation: ' + error.message;
+        document.getElementById('error-message').style.display = 'block';
+      }
+    }
+
+    function resetForm() {
+      document.querySelectorAll('select').forEach(select => {
+        select.value = '';
+      });
+      document.getElementById('clamp').checked = true;
+      document.getElementById('unds-params').style.display = 'none';
+      document.getElementById('surs-params').style.display = 'none';
+
+      // Reset all displays
+      document.querySelectorAll('.index-value, .result-value').forEach(el => {
+        if (el.id === 'i-result') {
+          el.textContent = '—';
+        } else {
+          el.textContent = '—';
+        }
+      });
+
+      document.querySelectorAll('[id$="-calc"]').forEach(el => {
+        el.textContent = '—';
+      });
+
+      document.getElementById('error-message').style.display = 'none';
+    }
+
+    // Initial computation on page load
+    computeAll();
+
+
+    $(document).ready(function () {
+      $("#calculateBtn1").click(function () {
+        let vw = parseFloat($("#vw").val()) || 0;
+        let ti = parseFloat($("#ti").val()) || 1; // avoid divide by zero
+        let pm = parseFloat($("#pm").val()) || 0;
+        let li = parseFloat($("#li").val()) || 0;
+
+        // Formula: GCD = Vw / [Ti * (Pm + Li)]
+        let gcd = vw / (ti * (pm + li));
+
+        $("#gcdValue").val(gcd.toFixed(4));
+
+        // Simple classification logic (you can customize)
+        let range = "";
+        let cls = "";
+        let hydraulic = "";
+        let solidification = "";
+
+        if (gcd < 0.1) {
+          range = "Very Low";
+          cls = "Class A";
+          hydraulic = "Poor Conductivity";
+          solidification = "Weak";
+        } else if (gcd < 1) {
+          range = "Low";
+          cls = "Class B";
+          hydraulic = "Moderate Conductivity";
+          solidification = "Medium";
+        } else {
+          range = "High";
+          cls = "Class C";
+          hydraulic = "Good Conductivity";
+          solidification = "Strong";
+        }
+
+        $("#gcdRange").val(range);
+        $("#gcdClass").val(cls);
+        $("#hydraulic").val(hydraulic);
+        $("#solidification").val(solidification);
+      });
+    });
+
+    // Function to show modal GCD calculator
+    function openGCDModal() {
+      new bootstrap.Modal(document.getElementById('gcdModal')).show();
+    }
+
+    let chart;
+
+    function updateChart(D) {
+      let labels = [];
+      let data = [];
+
+      for (let i = 0; i <= 100; i += 5) {
+        labels.push(i);
+        data.push((0.5 * D * i) / 100);
+      }
+
+      if (chart) {
+        chart.destroy();
+      }
+
+      const ctx = document.getElementById("plChart").getContext("2d");
+      chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "PL (mm)",
+            data: data,
+            borderColor: "blue",
+            borderWidth: 2,
+            fill: false
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: true }
+          },
+          scales: {
+            x: { title: { display: true, text: "I-System (I)" } },
+            y: { title: { display: true, text: "PL (mm)" } }
+          }
+        }
+      });
+    }
+
+    $(document).ready(function () {
+      $("#calculateBtn2").click(function () {
+        let D = parseFloat($("#dValue").val()) || 0;
+        let I = parseFloat($("#iValue").val()) || 0;
+
+        let PL = (0.5 * D * I) / 100;
+        let DL = PL * 1.1; // Example: 10% longer
+
+        $("#plValue").val(PL.toFixed(2));
+        $("#dlValue").val(DL.toFixed(2));
+
+        updateChart(D);
+      });
+    });
+
+    // Function to show modal for PL Advisor
+    function openPLModal() {
+      new bootstrap.Modal(document.getElementById('plModal')).show();
+    }
+
+    // Lookup table for empirical constants
+    const empiricalConstants = {
+      hard: { C1: 500, C2: -1.6 },
+      avg: { C1: 1140, C2: -1.6 },
+      hardavg: { C1: 5000, C2: -1.6 }
+    };
+
+    function calculatePPV(C1, C2, Dist, CPD) {
+      if (CPD <= 0) return 0;
+      let term = Dist / Math.sqrt(CPD);
+      return C1 * Math.pow(term, C2);
+    }
+
+    $(document).ready(function () {
+      // Update empirical constants when dropdown changes
+      $("#rockConf").change(function () {
+        let sel = $(this).val();
+        $("#empC1").val(empiricalConstants[sel].C1);
+        $("#empC2").val(empiricalConstants[sel].C2);
+      });
+
+      // Calculate PPV
+      $("#calcBtn1").click(function () {
+        let empC1 = parseFloat($("#empC1").val()) || 0;
+        let empC2 = parseFloat($("#empC2").val()) || 0;
+        let regC1 = parseFloat($("#regC1").val()) || 0;
+        let regC2 = parseFloat($("#regC2").val()) || 0;
+        let cpd = parseFloat($("#cpd").val()) || 1;
+        let dist = parseFloat($("#dist").val()) || 0;
+
+        let ppvEmp = calculatePPV(empC1, empC2, dist, cpd);
+        let ppvReg = calculatePPV(regC1, regC2, dist, cpd);
+
+        $("#ppvEmp").val(ppvEmp.toFixed(2));
+        $("#ppvReg").val(ppvReg.toFixed(2));
+      });
+    });
+    function openPVVPedictor() {
+      new bootstrap.Modal(document.getElementById("ppvModal")).show();
+    }
+  </script>
+
+  <script>
+    let chart2;
+    function plotGraph(highlightD = null, highlightI = null) {
+      let datasets = [];
+
+      // Base lines for D values (4000–16000)
+      for (let D = 4000; D <= 16000; D += 2000) {
+        let data = [];
+        for (let I = 0; I <= 100; I += 5) {
+          let L = D * (100 - I) / 100;
+          data.push({ x: I, y: L });
+        }
+        datasets.push({
+          label: "D=" + D,
+          data: data,
+          borderColor: "gray",
+          borderWidth: 1,
+          fill: false,
+          pointRadius: 0,
+          borderDash: [5, 5]
+        });
+      }
+
+      // Highlighted point if valid
+      if (highlightD && highlightI !== null) {
+        let L = highlightD * (100 - highlightI) / 100;
+        datasets.push({
+          label: "Selected D,I",
+          data: [{ x: highlightI, y: L }],
+          borderColor: "red",
+          backgroundColor: "red",
+          pointRadius: 6,
+          showLine: false
+        });
+      }
+
+      if (chart2) chart2.destroy();
+      let ctx = document.getElementById("sysbChart").getContext("2d");
+      chart2 = new Chart(ctx, {
+        type: "line",
+        data: { datasets: datasets },
+        options: {
+          responsive: true,
+          scales: {
+            x: { title: { display: true, text: "I (0–100)" }, min: 0, max: 100 },
+            y: { title: { display: true, text: "L (mm)" }, min: 2000, max: 16000 }
+          },
+          plugins: { legend: { display: true } }
+        }
+      });
+    }
+
+    $(document).ready(function () {
+      // Initial plot
+      plotGraph();
+
+      // On Calculate
+      $("#calcBtn2").click(function () {
+        let D = parseFloat($("#Dval1").val());
+        let I = parseFloat($("#Ival").val());
+
+        if (isNaN(D) || isNaN(I) || D < 4000 || D > 16000 || I < 0 || I > 100) {
+          $("#Lout").val("");
+          $("#Sout").val("");
+          $(this).tooltip({ title: "Enter D between 4000–16000 and I between 0–100" }).tooltip("show");
+          plotGraph(); // reset base plot
+          return;
+        }
+
+        let L = D * (100 - I) / 100;
+        let S = L / 2; // Example: spacing = L/2
+
+        $("#Lout").val(L.toFixed(2));
+        $("#Sout").val(S.toFixed(2));
+
+        plotGraph(D, I);
+      });
+
+
+    });
+    // Auto-open modal
+    function openSysBEstimator() {
+      new bootstrap.Modal(document.getElementById("sysbModal")).show();
+    };
+
+
+
+
+    $(document).ready(function () {
+      $("#calcBtn3").click(function () {
+        let C = parseFloat($("#Cval").val());
+        let D = parseFloat($("#Dval2").val());
+        if (isNaN(C) || isNaN(D) || C <= 0 || D <= 0) {
+          alert("Please enter valid positive values for C and D");
+          return;
+        }
+
+        let criterion = "";
+        let sshClass = "";
+        let srhStage = "";
+        let brts = "-";
+        let frequency = "-";
+        let monitoring = 12;
+        let spacing = 5;
+
+        let c1 = 0.5 * D / 100;
+        let c2 = 2 * D / 100;
+        let c3 = 4 * D / 100;
+
+        if (C <= c1) {
+          criterion = `C ≤ 0.5D/100`;
+          sshClass = "Non-SSH";
+          srhStage = "None";
+          brts = 0;
+          frequency = "None";
+        } else if (C > c1 && C <= c2) {
+          criterion = `0.5D/100 < C ≤ 2D/100`;
+          sshClass = "Minor";
+          srhStage = "Stage I";
+          brts = 3;
+          frequency = "Once a week";
+        } else if (C > c2 && C <= c3) {
+          criterion = `2D/100 < C ≤ 4D/100`;
+          sshClass = "Mild";
+          srhStage = "Stage II";
+          brts = 5;
+          frequency = "Twice a week";
+        } else {
+          criterion = `C > 4D/100`;
+          sshClass = "Severe";
+          srhStage = "Stage III";
+          brts = 7;
+          frequency = "Twice a week";
+        }
+
+        // Update UI
+        $("#criterion").text(criterion);
+        $("#sshClass").text(sshClass);
+        $("#srhStage").text(srhStage);
+        $("#brts").text(brts);
+        $("#frequency").text(frequency);
+        $("#monitoring").text(monitoring);
+        $("#spacing").text(spacing);
+      });
+    });
+
+    // Auto-open modal
+    function openSSHIdentifier() {
+      new bootstrap.Modal(document.getElementById("sshModal")).show();
+    };
+
+
+    $(document).ready(function () {
+      $("#etSelect").change(function () {
+        let ETi = parseFloat($(this).val());
+        if (isNaN(ETi)) return;
+
+        // Formula
+        let Di = (1 - ETi) * 100;
+
+        // Classification
+        let diRange = "";
+        let diClass = "";
+        let vidDesc = "";
+
+        if (Di >= 80) {
+          diRange = "≥ 80%";
+          diClass = "Negligible";
+          vidDesc = "No significant vibration damage.";
+        } else if (Di >= 60) {
+          diRange = "60 - 79%";
+          diClass = "Minor";
+          vidDesc = "Slight vibration-induced damage.";
+        } else if (Di >= 40) {
+          diRange = "40 - 59%";
+          diClass = "Moderate";
+          vidDesc = "Noticeable vibration-induced damage.";
+        } else {
+          diRange = "< 40%";
+          diClass = "Severe";
+          vidDesc = "High risk of vibration-induced damage.";
+        }
+
+        // Update UI
+        $("#diValue").text(Di.toFixed(2));
+        $("#diRange").text(diRange);
+        $("#diClass").text(diClass);
+        $("#vidDesc1").text(vidDesc);
+      });
+    });
+
+    $(document).ready(function () {
+      function calculateGCef() {
+        let gcde = parseFloat($("#gcde").val());
+        let gcdp = parseFloat($("#gcdp").val());
+
+        if (isNaN(gcde) || isNaN(gcdp) || gcdp <= 0) {
+          $("#gcefValue").text("-");
+          $("#gcefRange").text("-");
+          $("#vidDesc2").text("Invalid input");
+          return;
+        }
+
+        // Formula
+        let gcef = gcde / gcdp;
+
+        // Classification Example
+        let range = "";
+        let vid = "";
+
+        if (gcef < 0.8) {
+          range = "< 0.8";
+          vid = "Severe Damage (high conductivity loss)";
+        } else if (gcef < 1.0) {
+          range = "0.8 - 0.99";
+          vid = "Moderate Damage";
+        } else if (gcef <= 1.2) {
+          range = "1.0 - 1.2";
+          vid = "Minor / Stable";
+        } else {
+          range = "> 1.2";
+          vid = "Possible Enhancement (unexpected conductivity increase)";
+        }
+
+        // Update UI
+        $("#gcefValue").text(gcef.toFixed(3));
+        $("#gcefRange").text(range);
+        $("#vidDesc2").text(vid);
+      }
+
+      // Event listeners
+      $("#gcde, #gcdp").on("input", calculateGCef);
+    });
+
+    function openGCefCalculator() {
+      new bootstrap.Modal(document.getElementById("gcModal")).show();
+    }
+
+
+    $(document).ready(function () {
+      function calculateHCF() {
+        let lhc = parseFloat($("#lhc").val());
+        let lch = parseFloat($("#lch").val());
+
+        if (isNaN(lhc) || isNaN(lch) || lch <= 0) {
+          $("#hcfValue").text("-");
+          $("#hcfRange").text("-");
+          $("#vidDesc3").text("Invalid input");
+          return;
+        }
+
+        // Formula
+        let hcf = (lhc / lch) * 100;
+
+        // Classification Example
+        let range = "";
+        let vid = "";
+
+        if (hcf < 50) {
+          range = "< 50%";
+          vid = "Severe Damage (poor half-cast preservation)";
+        } else if (hcf < 75) {
+          range = "50 - 74%";
+          vid = "Moderate Damage";
+        } else if (hcf <= 100) {
+          range = "75 - 100%";
+          vid = "Good Preservation / Minor Damage";
+        } else {
+          range = "> 100%";
+          vid = "Check input values (unrealistic >100%)";
+        }
+
+        // Update UI
+        $("#hcfValue").text(hcf.toFixed(2));
+        $("#hcfRange").text(range);
+        $("#vidDesc3").text(vid);
+      }
+
+      // Event listeners
+      $("#lhc, #lch").on("input", calculateHCF);
+    });
+
+    function openHcfCalculator() {
+      new bootstrap.Modal(document.getElementById("hcfModal")).show();
+    }
+
+    function openModal(modalId) {
+      event.preventDefault();
+      if (modalId) {
+        const modal = new bootstrap.Modal(document.getElementById(modalId));
+        modal.show();
+      }
+    }
+
+
+  </script>
+</body>
+
+</html>
